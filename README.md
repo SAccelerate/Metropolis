@@ -1,18 +1,18 @@
 
 <!-- README.md is generated from README.Rmd. Please edit that file -->
 
-# read.gt3x
+# Stereolabs
 
 <!-- badges: start -->
 
-[![R-CMD-check](https://github.com/THLfi/read.gt3x/workflows/R-CMD-check/badge.svg)](https://github.com/THLfi/read.gt3x/actions)
+[![R-CMD-check](https://github.com/THLfi/Stereolabs/workflows/R-CMD-check/badge.svg)](https://github.com/THLfi/Stereolabs/actions)
 [![CRAN
-status](https://www.r-pkg.org/badges/version/read.gt3x)](https://CRAN.R-project.org/package=read.gt3x)
+status](https://www.r-pkg.org/badges/version/Stereolabs)](https://CRAN.R-project.org/package=Stereolabs)
 [![CRAN RStudio mirror
-downloads](https://cranlogs.r-pkg.org/badges/last-month/read.gt3x?color=blue)](https://r-pkg.org/pkg/read.gt3x)
+downloads](https://cranlogs.r-pkg.org/badges/last-month/Stereolabs?color=blue)](https://r-pkg.org/pkg/Stereolabs)
 <!-- badges: end -->
 
-The `read.gt3x` R package implements a high performance C++ parser for
+The `Stereolabs` R package implements a high performance C++ parser for
 ActiGraph’s `.gt3x` data format. Read the binary accelerometer data
 (.gt3x) into an R data frame in a few seconds.
 
@@ -61,20 +61,20 @@ binary log.bin file inside the .gt3x archive. This allows for
 
 ## Installation
 
-You can install the read.gt3x package from GitHub, using the `remotes`
+You can install the Stereolabs package from GitHub, using the `remotes`
 package (available in CRAN).
 
 ``` r
-remotes::install_github("THLfi/read.gt3x")
+remotes::install_github("THLfi/Stereolabs")
 ```
 
 ## Basic usage
 
-The read.gt3x package includes two sample .gt3x files which can be used
+The Stereolabs package includes two sample .gt3x files which can be used
 to demonstrate reading the data.
 
 ``` r
-library(read.gt3x)
+library(Stereolabs)
 ```
 
 First we need the path to a single gt3x file. We have one file included
@@ -84,7 +84,7 @@ in the package:
 gt3xfile <-
   system.file(
     "extdata", "TAS1H30182785_2019-09-17.gt3x",
-    package = "read.gt3x")
+    package = "Stereolabs")
 ```
 
 And you can download larger and more extensive `gt3x` files if desired:
@@ -93,12 +93,12 @@ And you can download larger and more extensive `gt3x` files if desired:
 gt3xfile <- gt3x_datapath(1)
 ```
 
-The `read.gt3x()` function can take as input a path to a single .gt3x
+The `Stereolabs()` function can take as input a path to a single .gt3x
 file and will then read activity samples as an R matrix with three
 columns: X,Y,Z.
 
 ``` r
-X <- read.gt3x(gt3xfile)
+X <- Stereolabs(gt3xfile)
 head(X)
 #> Sampling Rate: 100Hz
 #> Firmware Version: 1.7.2
@@ -302,5 +302,5 @@ attributes(df)[setdiff(names(attributes(df)), c("names", "row.names"))]
 
 ## Documentation
 
-[Documentation](https://thlfi.github.io/read.gt3x/), hosted by GitHub
+[Documentation](https://thlfi.github.io/Stereolabs/), hosted by GitHub
 pages.
