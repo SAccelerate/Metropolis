@@ -26,9 +26,18 @@ For source code and installation instructions, see the [GitHub page](https://git
 
 ## Reading .gt3x data into R
 
-The read.gt3x package includes two sample .gt3x files which I'll use to demonstrate reading the data. First we need the path to a single gt3x file.
+The read.gt3x package includes two sample .gt3x files which I'll use to demonstrate reading the data. First we need the path to a single gt3x file. We will use data embedded in the package:
 
 ```{r}
+gt3xfile <-
+  system.file(
+    "extdata", "TAS1H30182785_2019-09-17.gt3x",
+    package = "read.gt3x")
+```
+
+but longer and more extensive data can be downloaded via `gt3x_datapath`:
+
+```{r download, eval = FALSE}
 gt3xfile <- gt3x_datapath(1)
 ```
 
@@ -56,11 +65,11 @@ rm(X); gc(); gc()
 `read.gt3x()` also accepts paths to unzipped gt3x folders. To demonstrate the usage, we'll unzip the sample .gt3x files in the package, and then read them. The `unzip.gt3x()` helper function unzips all .gt3x files in a given directory. By default, the contents of a .gt3x file named "subject001.gt3x" are extracted to a folder named "subject001". `unzip.gt3x()` returns a vector of paths to the unzipped gt3x folders. The location argument can be used to choose where to locate those folders.
 
 ```{r}
-datadir <- gt3x_datapath() # location of .gt3x files
+datadir <- dirname(gt3xfile) # location of .gt3x files
 gt3xfolders <- unzip.gt3x(datadir, location = tempdir())
 ```
 
-The `read.gt3x()` function accepts a path to an uzipped gt3x folder. It is a bit faster if the unzip step has already been performed.
+The `read.gt3x()` function accepts a path to an unzipped gt3x folder. It is a bit faster if the unzip step has already been performed.
 
 ```{r}
 gt3xfolder <- gt3xfolders[1]
